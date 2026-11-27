@@ -5058,36 +5058,45 @@ alt="图 6.4 P(A \cup B \cup C)的韦恩图" /></p>
 C)\)</span>的韦恩图</p></figcaption>
 </figure>
 <h4 id="概率的乘法公式">（2）概率的乘法公式</h4>
-<p>乘法公式讨论的是多个事件同时发生的情况。在法学领域的典型运用是计算多个间接证据的证明力。假设存在两个证据，证据A表明有目击证人目睹了一名红衣男子杀害了被害者，而证据B表明嫌疑人当天出门时正好穿着一件红衣。那么，要证明嫌疑人为凶手，就需要证据A和B所描述的事件同时发生。同样，根据事件是否相互独立，乘法公式也分为简化式与一般式两种情况。</p>
-<p><strong>简化式：</strong>如果两个事件A和B彼此不相容的，则它们同时发生的概率为：<span
-class="math inline">\(\begin{array}{r}
-P(AB) = P(A)P(B)\qquad (6-9)
-\end{array}\)</span></p>
-<p>如果n个事件<span
-class="math inline">\(A_{1},A_{2},\cdots,A_{n}\)</span>彼此不相容，则它们同时发生的概率为</p>
+<p>乘法公式讨论的是多个事件同时发生的概率。例如，目击者报告行凶者穿红衣，另一份报告称嫌疑人当天穿红衣。我们可以计算两项报告均准确的概率，但即使两项报告都准确，也不能仅凭衣服颜色认定嫌疑人就是行凶者。</p>
+<p><strong>简化式：</strong>如果两个事件 <span
+class="math inline">\(A\)</span> 和 <span
+class="math inline">\(B\)</span> 相互独立，则它们同时发生的概率为：</p>
+<p><span class="math display">\[P(AB) = P(A)P(B)\qquad
+(6-9)\]</span></p>
+<p>独立与互斥（不相容）不同。互斥事件不能同时发生，故 <span
+class="math inline">\(P(AB)=0\)</span>。如果两个事件的概率均大于零，互斥的事件就不可能独立。</p>
+<p>如果 <span class="math inline">\(n\)</span> 个事件 <span
+class="math inline">\(A_{1},A_{2},\cdots,A_{n}\)</span>
+相互独立，则它们同时发生的概率为：</p>
 <p><span id="formular6_10"></span></p>
-<p><span class="math display">\[\begin{array}{r}
-P\left( A_{1},A_{2},\cdots,A_{n} \right) = P\left( A_{1} \right)P\left(
-A_{2} \right)\cdots P\left( A_{n} \right)\qquad (6-10)
-\end{array}\]</span></p>
-<p>【例6.7】在上述间接证据的例子中，考虑到目击证人可能存在看错的情况，假设证据A真实可信的概率为0.9。而证据B也存在类似的问题，假设证据B真实可信的概率也为0.9。那么，将这两个间接证据合并起来形成的证据链，其真实可信的概率为</p>
+<p><span class="math display">\[P\left(A_{1}\cap A_{2}\cap\cdots\cap
+A_{n}\right) = P(A_{1})P(A_{2})\cdots P(A_{n})\qquad (6-10)\]</span></p>
+<p>这里要求所有事件相互独立，仅两两独立不足以推出式（6-10）。</p>
+<p>【例6.7】在上述例子中，令 <span class="math inline">\(A\)</span>
+表示目击者关于行凶者穿红衣的报告准确，<span
+class="math inline">\(B\)</span>
+表示关于嫌疑人当天穿红衣的报告准确。假设两项报告各自准确的概率都是
+0.9，且这两个事件相互独立，则两项报告均准确的概率为：</p>
 <p><span class="math display">\[P(AB) = 0.9 \times 0.9 =
 0.81\]</span></p>
-<p>这表明，对于间接证据而言，如果单个证据的证明力不足，那么可能会导致整个证据链条的证明力降低。此外，如果间接证据的证明链条过长，例如需要A、B、C三个事件同时成立才能形成证据链，那么最终有<span
-class="math inline">\(P(ABC) =
-P(A)P(B)P(C)\)</span>，这可能会进一步削弱证明力。</p>
-<p><strong>一般式：</strong>如果两个事件A和B彼此相容，则可能出现A与B相互影响的情况。为了更加量化A和B相互影响的情况，首先需要引入条件概率这一新概念。通常将A发生的条件下B发生的概率称之为P(B|A)，而将B发生的条件下A发生的概率称之为P(A|B)。那么，如果两个事件彼此不相容（即独立），存在以下关系：</p>
-<p><span class="math display">\[{P\left( A \middle| B \right) = P(A)
-}{P\left( B \middle| A \right) = P(B)}\]</span></p>
-<p>在引入条件概率之后，A和B同时发生的概率可以写为</p>
+<p>这个 0.81
+是在独立假设下两项报告均准确的概率，不是嫌疑人就是行凶者的概率。若不能假定独立，仅知道两项报告各自准确的概率，不能确定它们均准确的概率。</p>
+<p><strong>一般式：</strong>在事件 <span
+class="math inline">\(A\)</span> 发生的条件下，事件 <span
+class="math inline">\(B\)</span> 发生的概率记为 <span
+class="math inline">\(P(B\mid A)\)</span>，其中 <span
+class="math inline">\(P(A)&gt;0\)</span>。两个事件无论是否独立、是否互斥，只要所用条件概率有定义，就可以写出乘法公式：</p>
 <p><span id="formular6_11"></span></p>
-<p><span class="math display">\[\begin{array}{r}
-P(AB) = P(A)P\left( B \middle| A \right) = P(B)P\left( A \middle| B
-\right)\qquad (6-11)
-\end{array}\]</span></p>
-<p>显然，当A和B不相容，公式（6-11）可以还原为公式（6-9）即<span
-class="math inline">\(P(AB) = P(A)P(B)\)</span>。</p>
-<p>在引入乘法公式后，【例6.4】的第二个问题可以有另一种解法。现在重新定义事件A为”抽取的第1人是新型毒品使用者”的概率，事件B为”抽取的第2人是新型毒品使用者”的概率。那么，两个人都不是新型毒品使用者的概率为：</p>
+<p><span class="math display">\[\begin{aligned}
+P(AB) &amp;= P(A)P(B\mid A) &amp;&amp; \text{若 } P(A)&gt;0,\\
+P(AB) &amp;= P(B)P(A\mid B) &amp;&amp; \text{若 } P(B)&gt;0.
+\end{aligned}\qquad (6-11)\]</span></p>
+<p>当 <span class="math inline">\(A\)</span> 和 <span
+class="math inline">\(B\)</span> 独立时，只要相应条件概率有定义，就有
+<span class="math inline">\(P(B\mid A)=P(B)\)</span> 或 <span
+class="math inline">\(P(A\mid B)=P(A)\)</span>，从而得到式（6-9）。</p>
+<p>在引入乘法公式后，【例6.4】的第二个问题可以有另一种解法。现在重新定义事件A为”抽取的第1人是新型毒品使用者”，事件B为”抽取的第2人是新型毒品使用者”。那么，两个人都不是新型毒品使用者的概率为：</p>
 <p><span class="math display">\[P\left( \overline{A}\overline{B} \right)
 = P\left( \overline{A} \right)P\left( \overline{B} \middle| \overline{A}
 \right)\]</span></p>
@@ -5109,15 +5118,19 @@ class="math inline">\(P(AB) = P(A)P(B)\)</span>。</p>
 <p><span class="math display">\[1 - P\left( \overline{A}\overline{B}
 \right) \approx 0.19\]</span></p>
 <p>此结果与【例6.4】中直接利用古典概率计算出的结果完全相同。</p>
-<p>当然，如果n个事件<span
-class="math inline">\(A_{1},A_{2},\cdots,A_{n}\)</span>彼此相容，则它们同时发生的概率为</p>
+<p>对 <span class="math inline">\(n\)</span> 个事件（<span
+class="math inline">\(n\ge
+2\)</span>），如果从第一个事件起的各个条件交集 <span
+class="math inline">\(A_{1}\cap\cdots\cap A_{k-1}\)</span>（<span
+class="math inline">\(k=2,\ldots,n\)</span>）均有正概率，则反复使用式（6-11）可得：</p>
 <p><span id="formular6_12"></span></p>
-<p><span class="math display">\[\begin{array}{r}
-P\left( A_{1},A_{2},\cdots,A_{n} \right) = P\left( A_{1} \right)P\left(
-A_{2} \middle| A_{1} \right)P\left( A_{3} \middle| A_{1}A_{2}
-\right)\cdots P\left( A_{n} \middle| A_{1}A_{2}\cdots A_{n}
-\right)\qquad (6-12)
-\end{array}\]</span></p>
+<p><span class="math display">\[\begin{aligned}
+P(A_{1}\cap A_{2}\cap\cdots\cap A_{n})
+&amp;= P(A_{1})\prod_{k=2}^{n}P(A_{k}\mid A_{1}\cap\cdots\cap A_{k-1})\\
+&amp;= P(A_{1})P(A_{2}\mid A_{1})\cdots P(A_{n}\mid A_{1}\cap\cdots\cap
+A_{n-1}).
+\end{aligned}\qquad (6-12)\]</span></p>
+<p>如果任一条件交集的概率为零，则所有事件同时发生的概率也为零，不应写入未定义的条件概率。</p>
 <h4 id="条件概率与贝叶斯公式">（3）条件概率与贝叶斯公式</h4>
 <p>对公式（6-11）进行适当的变形，就可以得到大名鼎鼎的贝叶斯公式（Bayes’
 formular），即：</p>
