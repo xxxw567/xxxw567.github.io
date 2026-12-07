@@ -15,4 +15,5 @@ main:
     url: /other/      
   - title: "CV / 简历与联系"
     url: /contact/
-
+  - title: "Literature Digest / 文献精选"
+    url: /literature/
