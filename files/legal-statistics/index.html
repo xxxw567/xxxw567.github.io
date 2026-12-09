@@ -12089,18 +12089,13 @@ class="math inline">\(\lambda_{i}\)</span>由下列函数指定：</p>
 <p><span class="math display">\[\begin{array}{r}
 \ln\left( \lambda_{i} \right) = b_{0} + b_{1}x_{i}\qquad (14-12)
 \end{array}\]</span></p>
-<p>以上模型就是泊松回归模型。泊松回归的一个关键假设是均值等于方差（即等方差性假设）。如果这个假设不成立，模型的拟合效果可能会受到影响。尤其是在存在过度离散（overdispersion）的情况下，泊松回归模型可能会低估标准误，导致显著性检验的错误解释。</p>
-<p>负二项回归是校正过离散最常用的方法。负二项回归假设因变量Y的观测值不仅服从泊松分布，还同时受伽玛分布的影响。具体而言，泊松分布用于描述事件发生的频率，而伽玛分布用于描述潜在的随机效应或未观测到的异质性。通过混合这两种分布，负二项分布可以更好地处理数据中的过度离散现象。负二项分布的概率质量函数比较复杂，本节不做介绍，但其期望和方差分别满足：</p>
+<p>以上模型就是泊松回归模型。泊松回归的一个关键假设是，在给定自变量时，因变量的条件均值等于条件方差。如果这个假设不成立，模型的拟合效果可能会受到影响。尤其是在存在过度离散（overdispersion）的情况下，泊松回归模型可能会低估标准误，导致显著性检验的错误解释。</p>
+<p>负二项回归是校正过离散最常用的方法。负二项回归假设因变量Y的观测值不仅服从泊松分布，还同时受伽玛分布的影响。具体而言，泊松分布用于描述事件发生的频率，而伽玛分布用于描述潜在的随机效应或未观测到的异质性。通过混合这两种分布，负二项分布可以更好地处理数据中的过度离散现象。本节采用负二项回归的 NB2 形式。给定自变量 <span class="math inline">\(X\)</span>，令 <span class="math inline">\(\lambda\)</span> 为条件均值，则条件均值和条件方差分别满足：</p>
 <p><span id="formular14_13"></span></p>
 <p><span class="math display">\[\begin{array}{r}
-E(Y) = \lambda;Var(Y) = \lambda + \alpha\lambda^{2}\qquad (14-13)
+\operatorname{E}(Y\mid X) = \lambda,\qquad \operatorname{Var}(Y\mid X) = \lambda + \alpha\lambda^{2},\quad \alpha&gt;0 \qquad (14-13)
 \end{array}\]</span></p>
-<p>当<span class="math inline">\(\alpha =
-0\)</span>时，由于期望的均值和方差相等，回到了原始的泊松公式。当<span
-class="math inline">\(\alpha\)</span>离0越远时，过离散的程度越大。当<span
-class="math inline">\(\alpha &lt;
-0\)</span>时，则期望的方差小于均值，所以呈欠离散状态。负二项回归模型与泊松回归在形式上相似，即公式（14-12），但通过引入参数<span
-class="math inline">\(ln(\alpha)\)</span>来调整方差，以适应数据中的过度离散现象。</p>
+<p>在给定条件均值<span class="math inline">\(\lambda\)</span>时，<span class="math inline">\(\alpha\)</span>越大，条件方差超过条件均值的程度越大。当<span class="math inline">\(\alpha\)</span>趋近于0时，负二项分布趋于泊松分布。本模型的<span class="math inline">\(\alpha\)</span>不能为负，因而不能用来描述欠离散。Stata 报告的<span class="math inline">\(\ln(\alpha)\)</span>可以为负，这只表示<span class="math inline">\(0&lt;\alpha&lt;1\)</span>。两种回归均可用式（14-12）指定条件均值，区别在于方差的设定。</p>
 <h4 id="模型的解释">（2）模型的解释</h4>
 <p>虽然构造略有不同，但是泊松回归和负二项回归的解释是完全相同的。当X从c变为c+1时：</p>
 <p><span class="math display">\[\ln\left( \lambda_{c + 1} \right) -
@@ -12114,10 +12109,7 @@ e^{b_{1}}\ \]</span></p>
 class="math inline">\(b_{1}\)</span>通常解释为：当X增加一个单位，因变量Y的期望值是之前的<span
 class="math inline">\(e^{b_{1}}\)</span>倍。</p>
 <h4 id="模型的选择">（3）模型的选择</h4>
-<p>在实践中，泊松回归和负二项回归之间的选择通常取决于数据的离散情况。为了判断哪种模型更合适，可以使用似然比检验（Likelihood
-Ratio Test, LRT）或比较两种模型的赤池信息准则（AIC, Akaike Information
-Criterion）。如果发现数据存在过度离散，通常负二项回归是更好的选择。当然，<span
-class="math inline">\(ln(\alpha)\)</span>的大小也是一个判断数据是否过离散的依据。</p>
+<p>在采用普通最大似然估计、使用相同样本和自变量（以及相同的偏置项，如有）时，可以用似然比检验比较泊松与 NB2 模型。原假设<span class="math inline">\(\alpha=0\)</span>位于参数空间的边界，不能直接使用常规的自由度为 1 的卡方检验；Stata 的常规 NB2 输出报告经过边界修正的检验（chibar2(01)）。也可以比较同一样本上的赤池信息准则（AIC），值越小越受该准则支持，但 AIC 不是显著性检验。</p>
 <h4 id="应用举例-3">（4）应用举例</h4>
 <p>【例14.4】假设研究者希望探究某个城市不同区域的犯罪次数（Y）与人口规模（X）之间的关系。由于犯罪次数为计数变量，可以考虑使用泊松回归模型和负二项回归模型进行分析。分析结果记录于表14.8中。</p>
 <p>表14.8 犯罪次数与人口规模的泊松回归模型</p>
@@ -12156,7 +12148,7 @@ class="math display">\[\alpha\]</span></td>
 <tr>
 <td style="text-align: center;">截距</td>
 <td style="text-align: center;">-2.015（0.543）<sup>***</sup></td>
-<td style="text-align: center;">-1.244（0.888）<sup>***</sup></td>
+<td style="text-align: center;">-1.244（0.888）</td>
 </tr>
 </tbody>
 </table>
@@ -12168,9 +12160,7 @@ class="math display">\[\alpha\]</span></td>
 class="math inline">\(e^{0.051} \approx
 1.05\)</span>倍，即增加了5%。对于负二项回归而言，人口规模的系数为0.037，这意味着人口规模每增加一个单位，犯罪次数的期望是之前的<span
 class="math inline">\(e^{0.037} \approx
-1.038\)</span>倍，即增加了3.8%。两个系数的p值均小于0.05，意味着在统计上都能拒绝原假设，表明人口规模对犯罪次数的影响是显著的。离散参数<span
-class="math inline">\(\alpha =
-2.0\)</span>表明数据中存在显著的过度离散现象，因此负二项回归可能比泊松回归更适合用于分析这组数据。</p>
+1.038\)</span>倍，即增加了3.8%。两个系数的p值均小于0.05，意味着在统计上都能拒绝原假设，表明人口规模对犯罪次数的影响是显著的。负二项模型的离散参数点估计为<span class="math inline">\(\hat{\alpha}=2.00\)</span>，表示拟合的条件方差高于条件均值。本表没有给出检验结果或可比的拟合指标，不能仅凭这个点估计判定过度离散具有统计显著性，或认定负二项模型更适合这组数据。</p>
 <h2 id="本章小结-12">本章小结</h2>
 <table style="width:98%;">
 <colgroup>
@@ -12229,8 +12219,8 @@ class="math inline">\(R^{2}\)</span>值</p>
 <td style="text-align: left;">计数变量</td>
 <td style="text-align: left;">泊松回归和负二项回归</td>
 <td style="text-align: left;">系数通过指数函数进行解释</td>
-<td style="text-align: left;"><p>泊松回归：均值=方差</p>
-<p>负二项回归：均值≠方差</p></td>
+<td style="text-align: left;"><p>泊松回归：条件均值等于条件方差</p>
+<p>负二项回归（NB2）：条件方差大于条件均值</p></td>
 </tr>
 </tbody>
 </table>
